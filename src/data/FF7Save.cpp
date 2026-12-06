@@ -55,7 +55,7 @@ FF7SaveInfo::FORMAT FF7Save::fileDataFormat(QFile &file)
         if (psvType == 0x14)
             return FF7SaveInfo::FORMAT::PS3;
         QTextStream(stdout) << tr("Unable to open PSV of Type %2: 0x%1")
-                                .arg(psvType, 2, 16, QChar('0'))
+                                .arg(static_cast<unsigned char>(psvType), 2, 16, QChar('0'))
                                 .arg(psvType == 0x14 ? QStringLiteral("PSX")
                                                      : psvType == 0x2C ? QStringLiteral ("PS2")
                                                                        : QStringLiteral("Unknown"));
