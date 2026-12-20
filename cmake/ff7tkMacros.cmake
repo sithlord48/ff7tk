@@ -271,6 +271,10 @@ macro (MAKE_TEST NAME FILE)
     target_link_libraries( ${NAME} ${DEP_LIB} Qt::Test)
     add_test(NAME ${NAME} COMMAND $<TARGET_FILE:${NAME}> WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/../../src/${curDir}")
     set_tests_properties(${NAME} PROPERTIES DEPENDS ${DEP_LIB})
+    if(WIN32 AND TARGET ff7tkUtils)
+        # ff7tkUtils is a dependency of other libraries, but is not in the working directory
+        set_tests_properties(${NAME} PROPERTIES ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:ff7tkUtils>")
+    endif()
     set_property(GLOBAL APPEND PROPERTY ff7tk_tests ${NAME})
 endmacro()
 

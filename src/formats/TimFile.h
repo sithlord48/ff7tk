@@ -2,6 +2,7 @@
 //    SPDX-License-Identifier: LGPL-3.0-or-later
 #pragma once
 
+#include <QBitArray>
 #include <QImage>
 #include <TextureFile>
 #include <ff7tkformats_export.h>
