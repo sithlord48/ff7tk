@@ -208,7 +208,7 @@ bool TimFile::save(QByteArray &data) const
         quint32 sizePalSection = 12 + quint32(_colorTables.size()) * colorPerPal * 2;
         data.append(reinterpret_cast<const char *>(&sizePalSection), 4);
         data.append(reinterpret_cast<const char *>(&palX), 2);
-        data.append(reinterpret_cast<const char *>(palY), 2);
+        data.append(reinterpret_cast<const char *>(&palY), 2);
         data.append(reinterpret_cast<const char *>(&palW), 2);
         data.append(reinterpret_cast<const char *>(&palH), 2);
         int colorTableId = 0;
@@ -235,7 +235,7 @@ bool TimFile::save(QByteArray &data) const
         data.append(reinterpret_cast<const char *>(&sizeImgSection), 4);
         data.append(reinterpret_cast<const char *>(&imgX), 2);
         data.append(reinterpret_cast<const char *>(&imgY), 2);
-        data.append(reinterpret_cast<const char *>(width), 2);
+        data.append(reinterpret_cast<const char *>(&width), 2);
         data.append(reinterpret_cast<const char *>(&height), 2);
         width *= 2;
         for (int y=0; y<height; ++y) {
