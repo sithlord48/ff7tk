@@ -22,7 +22,7 @@
  <tr style="height: 56px;">
   <td id="projectalign" style="padding-left: 0.5em;">
    <div id="projectname">ff7tk
-   &#160;<span id="projectnumber">1.3.1.5</span>
+   &#160;<span id="projectnumber">1.3.1.6</span>
    </div>
    <div id="projectbrief">Work with Final Fantasy 7 game data</div>
   </td>
@@ -75,29 +75,30 @@ $(function() {
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="comment">//    SPDX-License-Identifier: LGPL-3.0-or-later</span></div>
 <div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160;<span class="preprocessor">#pragma once</span></div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160; </div>
-<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="preprocessor">#include &lt;QImage&gt;</span></div>
-<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="preprocessor">#include &lt;TextureFile&gt;</span></div>
-<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="preprocessor">#include &lt;ff7tkformats_export.h&gt;</span></div>
-<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160; </div>
-<div class="line"><a name="l00009"></a><span class="lineno"><a class="line" href="classTimFile.html">    9</a></span>&#160;<span class="keyword">class </span>FF7TKFORMATS_EXPORT <a class="code" href="classTimFile.html">TimFile</a> : <span class="keyword">public</span> <a class="code" href="classTextureFile.html">TextureFile</a></div>
-<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;{</div>
-<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="keyword">public</span>:</div>
-<div class="line"><a name="l00012"></a><span class="lineno"><a class="line" href="classTimFile.html#abae151465105f3b2384b267a187fb933">   12</a></span>&#160;    <a class="code" href="classTimFile.html#abae151465105f3b2384b267a187fb933">TimFile</a>() : <a class="code" href="classTextureFile.html">TextureFile</a>(), bpp(0), palX(0), palY(0), palW(0), palH(0), imgX(0), imgY(0) {}</div>
-<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classTimFile.html">TimFile</a>(<span class="keyword">const</span> QByteArray &amp;data);</div>
-<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;    <a class="code" href="classTimFile.html">TimFile</a>(<span class="keyword">const</span> <a class="code" href="classTextureFile.html">TextureFile</a> &amp;texture, quint8 bpp, quint16 palX, quint16 palY, quint16 palW, quint16 palH, quint16 imgX, quint16 imgY);</div>
-<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    <span class="keywordtype">bool</span> open(<span class="keyword">const</span> QByteArray &amp;data);</div>
-<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;    <span class="keywordtype">bool</span> save(QByteArray &amp;data) <span class="keyword">const</span>;</div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;<span class="keyword">private</span>:</div>
-<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;    quint8 bpp;</div>
-<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;    quint32 sizeImgSection;</div>
-<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;    quint16 palX, palY;</div>
-<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;    quint16 palW, palH;</div>
-<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;    quint16 imgX, imgY;</div>
-<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;    QList&lt;QBitArray&gt; _alphaBits;</div>
-<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;};</div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="preprocessor">#include &lt;QBitArray&gt;</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="preprocessor">#include &lt;QImage&gt;</span></div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="preprocessor">#include &lt;TextureFile&gt;</span></div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="preprocessor">#include &lt;ff7tkformats_export.h&gt;</span></div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160; </div>
+<div class="line"><a name="l00010"></a><span class="lineno"><a class="line" href="classTimFile.html">   10</a></span>&#160;<span class="keyword">class </span>FF7TKFORMATS_EXPORT <a class="code" href="classTimFile.html">TimFile</a> : <span class="keyword">public</span> <a class="code" href="classTextureFile.html">TextureFile</a></div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;{</div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="keyword">public</span>:</div>
+<div class="line"><a name="l00013"></a><span class="lineno"><a class="line" href="classTimFile.html#abae151465105f3b2384b267a187fb933">   13</a></span>&#160;    <a class="code" href="classTimFile.html#abae151465105f3b2384b267a187fb933">TimFile</a>() : <a class="code" href="classTextureFile.html">TextureFile</a>(), bpp(0), palX(0), palY(0), palW(0), palH(0), imgX(0), imgY(0) {}</div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;    <span class="keyword">explicit</span> <a class="code" href="classTimFile.html">TimFile</a>(<span class="keyword">const</span> QByteArray &amp;data);</div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    <a class="code" href="classTimFile.html">TimFile</a>(<span class="keyword">const</span> <a class="code" href="classTextureFile.html">TextureFile</a> &amp;texture, quint8 bpp, quint16 palX, quint16 palY, quint16 palW, quint16 palH, quint16 imgX, quint16 imgY);</div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;    <span class="keywordtype">bool</span> open(<span class="keyword">const</span> QByteArray &amp;data);</div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;    <span class="keywordtype">bool</span> save(QByteArray &amp;data) <span class="keyword">const</span>;</div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="keyword">private</span>:</div>
+<div class="line"><a name="l00019"></a><span class="lineno">   19</span>&#160;    quint8 bpp;</div>
+<div class="line"><a name="l00020"></a><span class="lineno">   20</span>&#160;    quint32 sizeImgSection;</div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160;    quint16 palX, palY;</div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160;    quint16 palW, palH;</div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;    quint16 imgX, imgY;</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160;    QList&lt;QBitArray&gt; _alphaBits;</div>
+<div class="line"><a name="l00025"></a><span class="lineno">   25</span>&#160;};</div>
 <div class="ttc" id="aclassTextureFile_html"><div class="ttname"><a href="classTextureFile.html">TextureFile</a></div><div class="ttdef"><b>Definition:</b> TextureFile.h:10</div></div>
-<div class="ttc" id="aclassTimFile_html"><div class="ttname"><a href="classTimFile.html">TimFile</a></div><div class="ttdef"><b>Definition:</b> TimFile.h:10</div></div>
-<div class="ttc" id="aclassTimFile_html_abae151465105f3b2384b267a187fb933"><div class="ttname"><a href="classTimFile.html#abae151465105f3b2384b267a187fb933">TimFile::TimFile</a></div><div class="ttdeci">TimFile()</div><div class="ttdef"><b>Definition:</b> TimFile.h:12</div></div>
+<div class="ttc" id="aclassTimFile_html"><div class="ttname"><a href="classTimFile.html">TimFile</a></div><div class="ttdef"><b>Definition:</b> TimFile.h:11</div></div>
+<div class="ttc" id="aclassTimFile_html_abae151465105f3b2384b267a187fb933"><div class="ttname"><a href="classTimFile.html#abae151465105f3b2384b267a187fb933">TimFile::TimFile</a></div><div class="ttdeci">TimFile()</div><div class="ttdef"><b>Definition:</b> TimFile.h:13</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
